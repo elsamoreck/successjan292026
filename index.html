@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Like Your Time Is Worth $5,000/Hour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 9vw, 90px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Principle Sections */
+        .principle {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .principle-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .principle-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .principle-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .principle-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .principle-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .principle h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .principle p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .principle strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .principle em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Rules Box */
+        .rules-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .rules-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .rules-content {
+            padding: 20px 26px 26px;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .rule-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .rule-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .rule-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Impact Box */
+        .impact-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .impact-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .impact-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .principle-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>ELITE STANDARDS</span>
+        </div>
+        <h1>DATE LIKE<br>YOUR TIME<br><span class="accent">IS WORTH<br>$5,000/HOUR</span></h1>
+        <p class="hero-sub">Stop wasting months on women who aren't serious. Three principles that filter ruthlessly, protect your time, and ensure you only invest in women who match your value.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You waste months—sometimes years—on women who were never serious. You tolerate flakiness, low effort, and disrespect because you're afraid of being alone. You invest time in women who see you as entertainment, validation, or a backup option while they pursue someone else. Meanwhile, high-value men filter ruthlessly in the first week. They identify serious interest immediately and walk away from anything less without hesitation.</p>
+            <p>These three principles force you to date like your time is genuinely valuable—because it is. When you treat your time like it's worth $5,000 per hour, you stop accepting behavior that wastes it. You demand consistency, reciprocal effort, and clear interest from day one. You filter out time-wasters before they can drain months of your life. This isn't about being cold or harsh—it's about respecting yourself enough to only invest in women who prove they're worth the investment. Master this and you never waste time again.</p>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">01</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>01</span></div>
+                    <span class="principle-tag">PRINCIPLE ONE</span>
+                </div>
+                <h2>FILTER RUTHLESSLY IN THE FIRST WEEK—NO SECOND CHANCES</h2>
+                <p>Men who waste time give endless chances. She flakes once—they reschedule. She's inconsistent—they wait it out. She shows low effort—they work harder. <strong>Men who value their time filter in the first week. One strike for bad behavior and you're done. No explanations. No second chances. Gone.</strong></p>
+                <p>The first week reveals everything. If she's genuinely interested, she's consistent, responsive, and makes time. <em>If she's flaky, distant, or low effort in week one, it only gets worse. The best predictor of future behavior is current behavior—believe what you see immediately.</em></p>
+                <p>This means ruthless standards from day one. She cancels without good reason? Don't reschedule—move on. She gives one-word replies consistently? Stop texting. She's hot and cold? Walk away. Your time is too valuable to spend months hoping someone becomes who they should have been from the start.</p>
+                <div class="rules-box">
+                    <h3>NON-NEGOTIABLE FILTERING RULES</h3>
+                    <div class="rules-content">
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>First cancellation without exceptional reason (death, emergency)—you're done. Don't reschedule. Delete and move on.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Consistent one-word replies or taking days to respond—stop texting immediately. She's not interested enough.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Any disrespect, rudeness, or attitude in the first week—instant removal. Zero tolerance for bad behavior early.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>If she's not matching your effort level by day 3-4—pull back completely or cut contact. Don't chase imbalance.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Hot and cold behavior—she's engaged then distant repeatedly—walk away. Consistency or nothing.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>If you're doing all the initiating, planning, and investing by day 5—she fails. Move on to someone who reciprocates.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-box">
+                    <h3>WHAT THIS PROTECTS</h3>
+                    <p>Your most valuable asset—time. You stop wasting months on women who were never serious. You filter out games, low interest, and disrespect before they can drain you. Women who are genuinely interested pass these filters easily. Women wasting your time get removed instantly. This ruthless filtering is self-respect in action.</p>
+                </div>
+            </div>
+        </principle>
+
+        <section class="principle">
+            <div class="principle-bg">02</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>02</span></div>
+                    <span class="principle-tag">PRINCIPLE TWO</span>
+                </div>
+                <h2>DEMAND RECIPROCAL INVESTMENT—SHE CONTRIBUTES OR SHE'S OUT</h2>
+                <p>Men who waste time do everything. They plan every date. They text first always. They drive to her. They pay for everything. They invest 100% while she coasts. <strong>Men who value their time demand reciprocity. She plans dates sometimes. She suggests activities. She offers to pay occasionally. She invests equally or you're done.</strong></p>
+                <p>This isn't about splitting bills—it's about mutual investment. If you're always the one initiating, planning, and putting in effort while she just shows up, you're being used. <em>High-value women understand reciprocity. They offer to contribute because they value the connection—not because they're entitled to your endless investment.</em></p>
+                <p>Test this early. Stop planning everything and see if she steps up. Stop always driving to her—suggest she comes to you. Stop paying for every single thing—see if she offers. Her response tells you everything about whether she sees you as an equal or an ATM.</p>
+                <div class="rules-box">
+                    <h3>NON-NEGOTIABLE RECIPROCITY RULES</h3>
+                    <div class="rules-content">
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>By date 2-3, she should suggest an activity or plan something. If she never initiates plans—she's out.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>She should offer to pay for something—coffee, dessert, the next date—by date 3. If she never offers—done.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>If you're always driving to her and she never offers to come to you or meet halfway—walk away.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>She should text first at least 30% of the time within two weeks. If you're always initiating—she fails.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>If she gets defensive or offended when you stop doing everything—massive red flag. Cut immediately.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>High-value women contribute naturally without keeping score. If she's tracking—she's not the one.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-box">
+                    <h3>WHAT THIS PROTECTS</h3>
+                    <p>You from being used. When you demand reciprocity, you filter out women who see you as a resource to extract value from. Quality women step up happily and contribute because they're genuinely invested. Low-quality women get offended and disappear—which saves you months of one-sided investment. Reciprocity reveals intentions instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">03</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>03</span></div>
+                    <span class="principle-tag">PRINCIPLE THREE</span>
+                </div>
+                <h2>DATE MULTIPLE WOMEN SIMULTANEOUSLY UNTIL EXCLUSIVITY IS ESTABLISHED</h2>
+                <p>Men who waste time focus on one woman immediately. They put all their eggs in one basket after a single date. They stop talking to everyone else and pray this one works out. <strong>Men who value their time date multiple women simultaneously until someone earns exclusivity through consistent effort and genuine interest.</strong></p>
+                <p>This isn't about playing games—it's about protecting your investment. Until she's explicitly your girlfriend, you owe her nothing exclusive. <em>Dating multiple people keeps you from over-investing too early. It prevents you from tolerating bad behavior because you're afraid of losing your "only option."</em></p>
+                <p>When you have options, you have power. You won't waste months on someone mediocre because you're afraid to be alone. You evaluate women objectively instead of desperately clinging to whoever shows interest. The best woman emerges naturally—and she earns exclusivity by being consistently better than other options.</p>
+                <div class="rules-box">
+                    <h3>NON-NEGOTIABLE DATING RULES</h3>
+                    <div class="rules-content">
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Until you explicitly agree to be exclusive, keep talking to and dating other women. No exceptions.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Never stop meeting new women until someone earns commitment through 2-3 months of consistent excellence.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Don't lie about it—but you don't owe explanations either. "I'm dating casually" is sufficient if asked.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>The moment you have options, bad behavior becomes easy to walk away from. This protects you from settling.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>Exclusivity is earned—never given freely. She demonstrates consistency, respect, and genuine interest over time first.</p>
+                        </div>
+                        <div class="rule-item">
+                            <div class="bullet">✓</div>
+                            <p>If one woman starts acting up while you're dating others, you have immediate perspective: drop her, keep the rest.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-box">
+                    <h3>WHAT THIS PROTECTS</h3>
+                    <p>Your objectivity and power. Options prevent you from desperately clinging to mediocrity. When you're dating multiple women, you evaluate based on merit—not scarcity. You don't tolerate disrespect because you have alternatives. The best woman wins through consistent excellence—not by being your only option. This is how high-value men date.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three principles that ensure you date like your time is worth $5,000 per hour. Filter ruthlessly in the first week—no second chances for flakiness, low effort, or disrespect. Demand reciprocal investment—she contributes planning, effort, and resources or you walk away immediately. Date multiple women simultaneously until exclusivity is established—maintain options to prevent desperate over-investment and ensure the best woman earns commitment. Your time is your most valuable asset. Protect it ruthlessly. Accept nothing less than excellence.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Date With Elite-Level Standards?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that transforms you into the high-value man who only dates women worth his time.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
